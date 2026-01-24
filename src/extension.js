@@ -1,6 +1,9 @@
 const vscode = require('vscode');
 const encodings = require('./encodings');
 
+
+const reopenInProgress = new Set();
+
 /**
  * Extracts encoding from an XML declaration line
  * @param {string} line - A line of text
@@ -104,6 +107,12 @@ function handleDocumentChange(editor) {
     }
 
 	const document = editor.document;
+	const uriKey = document.uri.toString();
+
+	if (reopenInProgress.has(uriKey)) {
+		return;
+	}
+
 	if (document.languageId !== "xml") {
 		return;
 	}
@@ -131,10 +140,17 @@ function handleDocumentChange(editor) {
 		return;
 	}
 
+	reopenInProgress.add(uriKey);
 	vscode.workspace.openTextDocument(document.uri, { encoding })
         .then(
-            doc => console.log(`[xml-encoding-resolver] Changed encoding for ${doc.fileName.split('\\').pop()} to ${encoding}`),
-            error => vscode.window.showErrorMessage(`Error setting encoding for ${document.fileName.split('\\').pop()}: ${error.message}`)
+            doc => {
+				console.log(`[xml-encoding-resolver] Changed encoding for ${doc.fileName.split('\\').pop()} to ${encoding}`);
+				reopenInProgress.delete(uriKey);
+			},
+            error => {
+				vscode.window.showErrorMessage(`Error setting encoding for ${document.fileName.split('\\').pop()}: ${error.message}`);
+				reopenInProgress.delete(uriKey);
+			}
         );
 }
 
