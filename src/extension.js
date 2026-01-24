@@ -1,4 +1,5 @@
 const vscode = require('vscode');
+const path = require('path');
 const encodings = require('./encodings');
 
 const CONFIG_SECTION_NAME = 'xmlEncodingResolver';
@@ -164,11 +165,11 @@ function handleDocumentChange(editor, force = false) {
 	vscode.workspace.openTextDocument(document.uri, { encoding })
         .then(
             doc => {
-				console.log(`[xml-encoding-resolver] Changed encoding for ${doc.fileName.split('\\').pop()} to ${encoding}`);
+				console.log(`[xml-encoding-resolver] Changed encoding for ${path.basename(doc.fileName)} to ${encoding}`);
 				reopenInProgress.delete(uriKey);
 			},
             error => {
-				vscode.window.showErrorMessage(`Error setting encoding for ${document.fileName.split('\\').pop()}: ${error.message}`);
+				vscode.window.showErrorMessage(`Error setting encoding for ${path.basename(document.fileName)}: ${error.message}`);
 				reopenInProgress.delete(uriKey);
 			}
         );
