@@ -161,11 +161,11 @@ function handleDocumentChange(editor, force = false) {
 
 	const encoding = resolveEncoding(encodingDeclaration);
 	if (!encoding) {
-		const msg = `[xml-encoding-resolver] Unsupported encoding in XML declaration: ${encodingDeclaration}`;
+		const msg = `Unsupported encoding in XML declaration: ${encodingDeclaration}`;
 		if (getConfig('notifyOnUnsupportedEncoding', true)) {
 			vscode.window.showWarningMessage(msg);
 		} else {
-			console.warn(msg);
+			console.warn(`[xml-encoding-resolver] ${msg}`);
 		}
 		return;
 	}
@@ -176,7 +176,7 @@ function handleDocumentChange(editor, force = false) {
 	}
 
 	reopenInProgress.add(uriKey);
-	vscode.workspace.openTextDocument(document.uri, { encoding })
+	vscode.workspace.openTextDocument(document.uri, { encoding: encoding })
         .then(
             doc => {
 				console.log(`[xml-encoding-resolver] Changed encoding for ${path.basename(doc.fileName)} to ${encoding}`);
