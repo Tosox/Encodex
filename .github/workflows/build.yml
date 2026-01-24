@@ -40,11 +40,11 @@ jobs:
         run: npm install -g @vscode/vsce
 
       - name: Package VSCode Extension
-        run: vsce package --out encodex.vsix
+        run: vsce package --out xml-encoding-resolver.vsix
 
       - name: Upload Build Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: encodex
-          path: encodex.vsix
+          name: xml-encoding-resolver
+          path: xml-encoding-resolver.vsix
           retention-days: 1
