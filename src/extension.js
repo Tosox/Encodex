@@ -152,7 +152,12 @@ function handleDocumentChange(editor, force = false) {
 
 	const encoding = resolveEncoding(encodingDeclaration);
 	if (!encoding) {
-		vscode.window.showErrorMessage(`${encodingDeclaration} encoding is not supported`);
+		const msg = `[xml-encoding-resolver] Unsupported encoding in XML declaration: ${encodingDeclaration}`;
+		if (getConfig('notifyOnUnsupportedEncoding', true)) {
+			vscode.window.showWarningMessage(msg);
+		} else {
+			console.warn(msg);
+		}
 		return;
 	}
 

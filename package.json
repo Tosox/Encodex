@@ -46,6 +46,11 @@
           "default": 20,
           "minimum": 1,
           "description": "How many lines to scan for the XML declaration before giving up"
+        },
+        "xmlEncodingResolver.notifyOnUnsupportedEncoding": {
+          "type": "boolean",
+          "default": true,
+          "description": "Notify if the detected encoding isn't supported by VS Code"
         }
       }
     }
