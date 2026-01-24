@@ -27,29 +27,21 @@ function findXMLDeclaration(doc) {
 }
 
 /**
- * Normalize an XML encoding value into a stable lookup key.
- * XML encoding names are case-insensitive and often use '-' / '_' interchangeably.
- * Here we: trim, lowercase, and remove '-' and '_' and whitespace.
- *
- * @param {string} encodingDeclaration
- * @returns {string}
+ * Normalize an XML encoding value into a stable lookup key
+ * @param {string} encodingDeclaration - The encoding declaration
+ * @returns {string} The normalized encoding
  */
 function normalizeXMLEncodingKey(encodingDeclaration) {
 	return (encodingDeclaration || '')
 		.trim()
 		.toLowerCase()
-		.replace(/[\s_-]+/g, ''); // remove spaces, '_' and '-'
+		.replace(/[\s_-]+/g, '');
 }
 
 /**
- * Attempts to resolve an XML encoding declaration to a VS Code encoding id.
- * Strategy:
- *  1) normalize XML name
- *  2) special-case a few exceptions
- *  3) otherwise, accept if it matches VS Code’s known encoding ids
- *
- * @param {string} encodingDeclaration - e.g. "UTF-8", "iso-8859-1", "UTF-16"
- * @returns {string|null} VS Code encoding id or null if unsupported/unknown
+ * Attempts to resolve an XML encoding declaration to a VS Code encoding id
+ * @param {string} encodingDeclaration - The encoding declaration
+ * @returns {string | null} VS Code encoding id or null if unknown
  */
 function resolveEncoding(encodingDeclaration) {
 	const key = normalizeXMLEncodingKey(encodingDeclaration);
