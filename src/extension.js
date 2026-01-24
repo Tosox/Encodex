@@ -119,13 +119,13 @@ function handleDocumentChange(editor) {
 
 	const xmlDeclaration = findXMLDeclaration(document);
 	if (!xmlDeclaration) {
-		console.log("[xml-encoding-resolver] No XML declaration found");
+		console.warn("[xml-encoding-resolver] No XML declaration found");
 		return;
 	}
 
 	const encodingDeclaration = getEncodingFromLine(xmlDeclaration);
 	if (!encodingDeclaration) {
-		console.log("[xml-encoding-resolver] XML declaration does not specify encoding");
+		console.warn("[xml-encoding-resolver] XML declaration does not specify encoding");
 		return;
 	}
 
