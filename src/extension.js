@@ -1,8 +1,19 @@
 const vscode = require('vscode');
 const encodings = require('./encodings');
 
-
+const CONFIG_SECTION_NAME = 'xmlEncodingResolver';
 const reopenInProgress = new Set();
+
+/**
+ * 
+ * @param {string} section - The configuration name
+ * @param {any} defaultValue - The value that should be returned when no value could be found
+ * @returns {any} The value `section` denotes or the default
+ */
+function getConfig(section, defaultValue) {
+	return vscode.workspace.getConfiguration(CONFIG_SECTION_NAME)
+		.get(section, defaultValue);
+}
 
 /**
  * Extracts encoding from an XML declaration line
@@ -20,9 +31,7 @@ function getEncodingFromLine(line) {
  * @returns {string | null} The XML declaration line, or null if not found
  */
 function findXMLDeclaration(doc) {
-	const cfg = vscode.workspace.getConfiguration('xmlEncodingResolver');
-	const maxLinesSetting = cfg.get('maxPrologScanLines', 20);
-
+	const maxLinesSetting = getConfig('maxPrologScanLines', 20);
 	const maxLines = Math.max(
 		1,
 		Math.min(doc.lineCount, Number.isFinite(maxLinesSetting) ? maxLinesSetting : 20)
@@ -88,6 +97,13 @@ function activate(context) {
 	context.subscriptions.push(
 		vscode.window.onDidChangeActiveTextEditor(handleDocumentChange)
 	);
+
+	context.subscriptions.push(
+		vscode.commands.registerCommand(
+			'xmlEncodingResolver.reevaluateEncoding',
+			() => handleDocumentChange(vscode.window.activeTextEditor, true)
+		)
+	);
 }
 
 /**
@@ -101,7 +117,11 @@ function deactivate() {
  * Handles document change events
  * @param {vscode.TextEditor | undefined} editor - The active text editor
  */
-function handleDocumentChange(editor) {
+function handleDocumentChange(editor, force = false) {
+	if (!force && !getConfig('enabled', true)) {
+		return;
+	}
+
 	if (!editor) {
         return;
     }

@@ -27,9 +27,20 @@
     "onStartupFinished"
   ],
   "contributes": {
+    "commands": [
+      {
+        "command": "xmlEncodingResolver.reevaluateEncoding",
+        "title": "XML Encoding Resolver: Re-evaluate Encoding"
+      }
+    ],
     "configuration": {
       "title": "XML Encoding Resolver",
       "properties": {
+        "xmlEncodingResolver.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable XML Encoding Resolver"
+        },
         "xmlEncodingResolver.maxPrologScanLines": {
           "type": "number",
           "default": 20,
