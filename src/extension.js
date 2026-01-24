@@ -68,6 +68,7 @@ function normalizeXMLEncodingKey(encodingDeclaration) {
 function resolveEncoding(encodingDeclaration) {
 	const key = normalizeXMLEncodingKey(encodingDeclaration);
 
+	// NOTE: utf16 could also map to utf16be
 	const SPECIAL_MAPPINGS = {
 		utf16: 'utf16le',
 		ascii: 'utf8',
