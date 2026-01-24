@@ -17,12 +17,21 @@ function getEncodingFromLine(line) {
  * @returns {string | null} The XML declaration line, or null if not found
  */
 function findXMLDeclaration(doc) {
-	for (let i = 0; i < doc.lineCount; i++) {
+	const cfg = vscode.workspace.getConfiguration('xmlEncodingResolver');
+	const maxLinesSetting = cfg.get('maxPrologScanLines', 20);
+
+	const maxLines = Math.max(
+		1,
+		Math.min(doc.lineCount, Number.isFinite(maxLinesSetting) ? maxLinesSetting : 20)
+	);
+
+	for (let i = 0; i < maxLines; i++) {
 		const line = doc.lineAt(i).text;
 		if (/^\s*<\?xml/i.test(line)) {
 			return line;
 		}
 	}
+
 	return null;
 }
 
@@ -76,15 +85,6 @@ function activate(context) {
 	context.subscriptions.push(
 		vscode.window.onDidChangeActiveTextEditor(handleDocumentChange)
 	);
-
-	context.subscriptions.push(
-		vscode.workspace.onDidOpenTextDocument(doc => {
-    		const editor = vscode.window.activeTextEditor;
-    		if (editor && editor.document === doc) {
-    			handleDocumentChange(editor);
-    		}
-    	})
-  	);
 }
 
 /**

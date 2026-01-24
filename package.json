@@ -26,6 +26,19 @@
     "onLanguage:xml",
     "onStartupFinished"
   ],
+  "contributes": {
+    "configuration": {
+      "title": "XML Encoding Resolver",
+      "properties": {
+        "xmlEncodingResolver.maxPrologScanLines": {
+          "type": "number",
+          "default": 20,
+          "minimum": 1,
+          "description": "How many lines to scan for the XML declaration before giving up"
+        }
+      }
+    }
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/Tosox/xml-encoding-resolver"
