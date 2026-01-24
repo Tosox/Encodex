@@ -100,6 +100,14 @@ function activate(context) {
 	);
 
 	context.subscriptions.push(
+		vscode.workspace.onDidChangeConfiguration(e => {
+			if (e.affectsConfiguration('xmlEncodingResolver.enabled')) {
+				handleDocumentChange(vscode.window.activeTextEditor);
+			}
+		})
+	);
+
+	context.subscriptions.push(
 		vscode.commands.registerCommand(
 			'xmlEncodingResolver.reevaluateEncoding',
 			() => handleDocumentChange(vscode.window.activeTextEditor, true)
