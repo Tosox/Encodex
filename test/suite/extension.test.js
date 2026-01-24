@@ -82,3 +82,64 @@ suite('Test findXMLDeclaration', () => {
 		assert.strictEqual(xmlDeclaration, null);
 	});
 });
+
+suite('Test normalizeXMLEncodingKey', () => {
+	test('Normalizes UTF-8 variants', () => {
+		assert.strictEqual(extension.normalizeXMLEncodingKey('UTF-8'), 'utf8');
+		assert.strictEqual(extension.normalizeXMLEncodingKey('utf_8'), 'utf8');
+		assert.strictEqual(extension.normalizeXMLEncodingKey('  UtF - 8  '), 'utf8');
+	});
+
+	test('Normalizes ISO-8859-1 variants', () => {
+		assert.strictEqual(extension.normalizeXMLEncodingKey('ISO-8859-1'), 'iso88591');
+		assert.strictEqual(extension.normalizeXMLEncodingKey('iso_8859_1'), 'iso88591');
+		assert.strictEqual(extension.normalizeXMLEncodingKey('  iso - 8859 - 1  '), 'iso88591');
+	});
+
+	test('Keeps already-canonical names stable', () => {
+		assert.strictEqual(extension.normalizeXMLEncodingKey('windows1251'), 'windows1251');
+		assert.strictEqual(extension.normalizeXMLEncodingKey('  windows1251  '), 'windows1251');
+	});
+
+	test('Handles null/undefined/empty safely', () => {
+		assert.strictEqual(extension.normalizeXMLEncodingKey(null), '');
+		assert.strictEqual(extension.normalizeXMLEncodingKey(undefined), '');
+		assert.strictEqual(extension.normalizeXMLEncodingKey(''), '');
+		assert.strictEqual(extension.normalizeXMLEncodingKey('   '), '');
+	});
+});
+
+suite('Test resolveEncoding', () => {
+	test('Resolves special mappings', () => {
+		assert.strictEqual(extension.resolveEncoding('utf-16'), 'utf16le');
+		assert.strictEqual(extension.resolveEncoding('UTF_16'), 'utf16le');
+
+		assert.strictEqual(extension.resolveEncoding('ascii'), 'utf8');
+		assert.strictEqual(extension.resolveEncoding('US-ASCII'), 'utf8');
+
+		assert.strictEqual(extension.resolveEncoding('big5'), 'cp950');
+		assert.strictEqual(extension.resolveEncoding('big5-hkscs'), 'big5hkscs');
+	});
+
+	test('Resolves supported encodings via normalization', () => {
+		assert.strictEqual(extension.resolveEncoding('utf-8'), 'utf8');
+		assert.strictEqual(extension.resolveEncoding('UTF8'), 'utf8');
+
+		assert.strictEqual(extension.resolveEncoding('windows-1251'), 'windows1251');
+		assert.strictEqual(extension.resolveEncoding('WINDOWS_1251'), 'windows1251');
+
+		assert.strictEqual(extension.resolveEncoding('iso-8859-1'), 'iso88591');
+		assert.strictEqual(extension.resolveEncoding('ISO_8859_1'), 'iso88591');
+
+		assert.strictEqual(extension.resolveEncoding('koi8-r'), 'koi8r');
+		assert.strictEqual(extension.resolveEncoding('koi8-u'), 'koi8u');
+	});
+
+	test('Returns null for unknown encodings', () => {
+		assert.strictEqual(extension.resolveEncoding('utf-32'), null);
+		assert.strictEqual(extension.resolveEncoding('some-made-up-encoding'), null);
+		assert.strictEqual(extension.resolveEncoding(''), null);
+		assert.strictEqual(extension.resolveEncoding('   '), null);
+		assert.strictEqual(extension.resolveEncoding(null), null);
+	});
+});

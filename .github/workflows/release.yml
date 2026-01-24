@@ -7,10 +7,6 @@ on:
         description: Build version
         required: true
         default: v0.0.0
-      upload-to-marketplace:
-        description: Upload to marketplace
-        required: true
-        default: false
 
 jobs:
   build:
@@ -30,11 +26,11 @@ jobs:
       - name: Download Build Artifacts
         uses: actions/download-artifact@v4
         with:
-          name: encodex
+          name: xml-encoding-resolver
           path: .
 
       - name: Rename Build Artifact
-        run: mv ./encodex.vsix encodex-${{ github.event.inputs.build-ver }}.vsix
+        run: mv ./xml-encoding-resolver.vsix xml-encoding-resolver-${{ github.event.inputs.build-ver }}.vsix
 
       - name: Create Release
         uses: softprops/action-gh-release@v2
@@ -44,7 +40,7 @@ jobs:
           tag_name: ${{ github.event.inputs.build-ver }}
           name: Release ${{ github.event.inputs.build-ver }}
           files: |
-            ./encodex-${{ github.event.inputs.build-ver }}.vsix
+            ./xml-encoding-resolver-${{ github.event.inputs.build-ver }}.vsix
           draft: false
           prerelease: false
           make_latest: true

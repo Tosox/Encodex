@@ -1,8 +1,8 @@
 {
-  "name": "encodex",
-  "displayName": "Encodex",
-  "description": "Automatically detect and switch the encoding of files across different formats.",
-  "version": "0.0.1",
+  "name": "xml-encoding-resolver",
+  "displayName": "XML Encoding Resolver",
+  "description": "Automatically detect and switch the encoding of XML files",
+  "version": "0.1.0",
   "publisher": "Tosox",
   "author": {
 		"name": "Tosox",
@@ -24,16 +24,45 @@
   "main": "src/extension.js",
   "activationEvents": [
     "onLanguage:xml",
-    "workspaceContains:**/*.xml"
+    "onStartupFinished"
   ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "xmlEncodingResolver.reevaluateEncoding",
+        "title": "XML Encoding Resolver: Re-evaluate Encoding"
+      }
+    ],
+    "configuration": {
+      "title": "XML Encoding Resolver",
+      "properties": {
+        "xmlEncodingResolver.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable XML Encoding Resolver"
+        },
+        "xmlEncodingResolver.notifyOnUnsupportedEncoding": {
+          "type": "boolean",
+          "default": true,
+          "description": "Notify if the detected encoding isn't supported by VS Code"
+        },
+        "xmlEncodingResolver.maxPrologScanLines": {
+          "type": "number",
+          "default": 20,
+          "minimum": 1,
+          "description": "How many lines to scan for the XML declaration before giving up"
+        }
+      }
+    }
+  },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Tosox/Encodex"
+    "url": "https://github.com/Tosox/xml-encoding-resolver"
   },
   "bugs": {
-		"url": "https://github.com/Tosox/Encodex/issues"
+		"url": "https://github.com/Tosox/xml-encoding-resolver/issues"
 	},
-  "homepage": "https://github.com/iCrawl/discord-vscode#readme",
+  "homepage": "https://github.com/Tosox/xml-encoding-resolver",
 	"icon": "assets/icon.png",
 	"galleryBanner": {
 		"color": "#6477C1",
@@ -45,7 +74,7 @@
     "test": "node ./test/runTest.js"
   },
   "devDependencies": {
-    "@types/vscode": "^1.98.0",
+    "@types/vscode": "^1.103.0",
     "@types/mocha": "^10.0.10",
     "@types/node": "22.x",
     "eslint": "^9.21.0",
@@ -54,10 +83,7 @@
     "typescript": "^5.8.2",
     "@vscode/test-electron": "^2.4.1"
   },
-  "enabledApiProposals": [
-    "textDocumentEncoding"
-  ],
   "engines": {
-    "vscode": "^1.98.0"
+    "vscode": "^1.103.0"
   }
 }
